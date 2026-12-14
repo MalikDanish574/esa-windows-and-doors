@@ -143,6 +143,10 @@ export default function Gallery() {
     "/stock_images/project_image_139.jpeg",
     "/stock_images/project_image_140.jpeg",
     "/stock_images/project_image_141.jpeg",
+    "/stock_images/project_image_142.jpeg",
+    "/stock_images/project_image_143.jpeg",
+    "/stock_images/project_image_144.jpeg",
+    "/stock_images/project_image_145.jpeg",
   ];
 
   return (
