@@ -170,15 +170,11 @@ export default function Gallery() {
       ],
     },
     {
-      name: "Commercial",
+      name: "Porch",
       images: [
-        "/stock_images/project_image_18.jpeg",
-        "/stock_images/project_image_20.jpeg",
-        "/stock_images/project_image_21.jpeg",
-        "/stock_images/project_image_24.jpeg",
-        "/stock_images/project_image_26.jpeg",
-        "/stock_images/project_image_31.jpeg",
-        "/stock_images/project_image_32.jpeg",
+        "/stock_images/porch_1.jpeg",
+        "/stock_images/prorch_2.jpeg",
+        "/stock_images/porch_3.jpeg",
       ],
     },
   ];
