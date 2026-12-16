@@ -172,10 +172,9 @@ export default function Gallery() {
     {
       name: "Porch",
       images: [
-        "/stock_images/porch_1.jpeg",
-        "/stock_images/project_image_15.jpeg",
-        "/stock_images/prorch_2.jpeg",
-        "/stock_images/porch_3.jpeg",
+        "/stock_images/Porch_1.jpeg",
+        "/stock_images/Prorch_2.jpeg",
+        "/stock_images/Porch_3.jpeg",
       ],
     },
   ];
