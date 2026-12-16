@@ -174,7 +174,7 @@ export default function Gallery() {
       images: [
         "/stock_images/porch_01.jpeg",
         "/stock_images/porch_02.jpeg",
-        "/stock_images/porch_03.jpeg",
+        "/stock_images/porch_03 .jpeg",
       ],
     },
   ];
