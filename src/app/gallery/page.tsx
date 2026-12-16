@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from '@/components/ui/dialog';
 import Image from 'next/image';
+import AnimateOnScroll from '@/components/AnimateOnScroll';
 
 export default function Gallery() {
   const galleryCategories = [
@@ -224,12 +225,17 @@ export default function Gallery() {
             <div className="space-y-16">
               {visibleCategories.map((category) => (
                 <div key={category.name} id={category.name.toLowerCase().replace(/\s+/g, '-')}>
-                  <div className="flex items-baseline justify-between gap-4 border-b pb-3 mb-6">
-                    <h2 className="text-2xl md:text-3xl font-bold">{category.name}</h2>
-                    <span className="text-sm text-muted-foreground">
-                      {category.images.length} {category.images.length === 1 ? 'photo' : 'photos'}
-                    </span>
-                  </div>
+                  <AnimateOnScroll className="relative overflow-hidden rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/15 via-primary/5 to-transparent px-6 py-10 md:py-12 text-center mb-10 shadow-sm">
+                    <div aria-hidden className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-primary/20 blur-3xl" />
+                    <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
+                    <div className="relative">
+                      <h2 className="text-3xl md:text-4xl font-bold text-foreground">{category.name}</h2>
+                      <span className="section-accent" />
+                      <span className="inline-block rounded-full border border-primary/20 bg-background/80 backdrop-blur text-primary text-sm font-medium px-4 py-1">
+                        {category.images.length} {category.images.length === 1 ? 'Project' : 'Projects'}
+                      </span>
+                    </div>
+                  </AnimateOnScroll>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                     {category.images.map((image, index) => (
                     <Dialog key={image}>
