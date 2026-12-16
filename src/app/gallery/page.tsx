@@ -152,11 +152,32 @@ export default function Gallery() {
     {
       name: "Doors",
       images: [
+        "/stock_images/project_image_01.jpeg",
+        "/stock_images/project_image_02.jpeg",
+        "/stock_images/project_image_03.jpeg",
+        "/stock_images/project_image_04.jpeg",
+        "/stock_images/project_image_05.jpeg",
+        "/stock_images/project_image_06.jpeg",
+        "/stock_images/project_image_07.jpeg",
+        "/stock_images/project_image_08.jpeg",
+        "/stock_images/project_image_10.jpeg",
+        "/stock_images/project_image_11.jpeg",
+        "/stock_images/project_image_12.jpeg",
+        "/stock_images/project_image_13.jpeg",
+        "/stock_images/project_image_15.jpeg",
+     
       ],
     },
     {
       name: "Commercial",
       images: [
+        "/stock_images/project_image_18.jpeg",
+        "/stock_images/project_image_20.jpeg",
+        "/stock_images/project_image_21.jpeg",
+        "/stock_images/project_image_24.jpeg",
+        "/stock_images/project_image_26.jpeg",
+        "/stock_images/project_image_31.jpeg",
+        "/stock_images/project_image_32.jpeg",
       ],
     },
   ];
