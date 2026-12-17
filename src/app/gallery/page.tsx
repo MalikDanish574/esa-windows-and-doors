@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
@@ -199,7 +199,18 @@ export default function Gallery() {
     },
   ];
 
+  const PREVIEW_COUNT = 8; // photos per category on the "All" view
+  const PAGE_SIZE = 12; // photos added each time "Load more" is clicked
+
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [shownCount, setShownCount] = useState(PAGE_SIZE);
+  const galleryRef = useRef<HTMLDivElement>(null);
+
+  const selectCategory = (name: string, scroll = false) => {
+    setActiveCategory(name);
+    setShownCount(PAGE_SIZE);
+    if (scroll) galleryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const categories = galleryCategories.filter((c) => c.images.length > 0);
   const visibleCategories =
@@ -221,7 +232,7 @@ export default function Gallery() {
 
         {/* Image Gallery */}
         <section className="py-16">
-          <div className="container mx-auto px-4">
+          <div ref={galleryRef} className="container mx-auto px-4 scroll-mt-24">
             <div className="flex flex-wrap justify-center gap-2 mb-10">
               {[
                 { name: 'All', count: categories.reduce((total, c) => total + c.images.length, 0) },
@@ -230,7 +241,7 @@ export default function Gallery() {
                 <Button
                   key={name}
                   variant={activeCategory === name ? 'default' : 'outline'}
-                  onClick={() => setActiveCategory(name)}
+                  onClick={() => selectCategory(name)}
                 >
                   {name}
                   <span className="ml-2 text-xs opacity-70">{count}</span>
@@ -239,21 +250,26 @@ export default function Gallery() {
             </div>
 
             <div className="space-y-16">
-              {visibleCategories.map((category) => (
+              {visibleCategories.map((category) => {
+                const limit = activeCategory === 'All' ? PREVIEW_COUNT : shownCount;
+                const hiddenCount = category.images.length - limit;
+                return (
                 <div key={category.name} id={category.name.toLowerCase().replace(/\s+/g, '-')}>
-                  <AnimateOnScroll className="relative overflow-hidden rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/15 via-primary/5 to-transparent px-6 py-10 md:py-12 text-center mb-10 shadow-sm">
-                    <div aria-hidden className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-primary/20 blur-3xl" />
-                    <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
-                    <div className="relative">
-                      <h2 className="text-3xl md:text-4xl font-bold text-foreground">{category.name}</h2>
-                      <span className="section-accent" />
-                      <span className="inline-block rounded-full border border-primary/20 bg-background/80 backdrop-blur text-primary text-sm font-medium px-4 py-1">
-                        {category.images.length} {category.images.length === 1 ? 'Project' : 'Projects'}
-                      </span>
+                  <AnimateOnScroll className="flex items-center gap-3 mb-8">
+                    <div className="-skew-x-12 bg-primary px-6 md:px-8 py-2.5 md:py-3 rounded-sm shadow-lg shadow-primary/25">
+                      <h2 className="skew-x-12 text-xl md:text-2xl font-bold tracking-wide text-primary-foreground whitespace-nowrap">
+                        {category.name}
+                      </h2>
                     </div>
+                    <span aria-hidden className="-skew-x-12 self-stretch w-2 bg-primary/40 rounded-sm" />
+                    <span aria-hidden className="-skew-x-12 self-stretch w-1 bg-primary/20 rounded-sm" />
+                    <span className="ml-2 rounded-full bg-primary/10 text-primary text-xs font-semibold px-2.5 py-1 whitespace-nowrap">
+                      {category.images.length} {category.images.length === 1 ? 'photo' : 'photos'}
+                    </span>
+                    <span aria-hidden className="h-px flex-1 bg-border" />
                   </AnimateOnScroll>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                    {category.images.map((image, index) => (
+                    {category.images.slice(0, limit).map((image, index) => (
                     <Dialog key={image}>
                       <DialogTrigger asChild>
                         <Card className="overflow-hidden hover-elevate cursor-pointer group">
@@ -284,8 +300,23 @@ export default function Gallery() {
                     </Dialog>
                     ))}
                   </div>
+
+                  {hiddenCount > 0 && (
+                    <div className="mt-8 text-center">
+                      {activeCategory === 'All' ? (
+                        <Button size="lg" variant="outline" onClick={() => selectCategory(category.name, true)}>
+                          View all {category.images.length} {category.name} photos
+                        </Button>
+                      ) : (
+                        <Button size="lg" variant="outline" onClick={() => setShownCount((n) => n + PAGE_SIZE)}>
+                          Load more ({hiddenCount} left)
+                        </Button>
+                      )}
+                    </div>
+                  )}
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
