@@ -6,10 +6,10 @@ import { ArrowRight, Shield, Clock, Users } from 'lucide-react';
 import Link from 'next/link';
 
 const slides = [
-  '/stock_images/project_image_01.jpeg',
-  '/stock_images/project_image_03.jpeg',
-  '/stock_images/project_image_05.jpeg',
-  '/stock_images/project_image_07.jpeg',
+  '/stock_images/window_01.jpeg',
+  '/stock_images/pvc_door_01.jpeg',
+  '/stock_images/window_03.jpeg',
+  '/stock_images/patio_door_01.jpeg',
 ];
 
 export default function Hero() {

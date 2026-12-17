@@ -89,7 +89,7 @@ export default function About({ isHomePage = false }: AboutProps) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <AnimateOnScroll from="left" className="order-2 lg:order-1">
               <Image
-                src="/stock_images/project_image_32.jpeg"
+                src="/stock_images/window_13.jpeg"
                 alt="Professional glazier at work"
                 width={600}
                 height={400}
@@ -154,9 +154,9 @@ export default function About({ isHomePage = false }: AboutProps) {
             </AnimateOnScroll>
             <AnimateOnScroll stagger className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
-                { src: '/stock_images/project_image_02.jpeg', title: 'Luxury Home Windows', desc: 'Triple-glazed energy efficient windows' },
-                { src: '/stock_images/project_image_12.jpeg', title: 'Office Building',      desc: 'Complete glazing solution' },
-                { src: '/stock_images/project_image_24.jpeg', title: 'Window Replacement',   desc: 'Modern frames and energy efficient glass' },
+                { src: '/stock_images/window_02.jpeg', title: 'Luxury Home Windows', desc: 'Triple-glazed energy efficient windows' },
+                { src: '/stock_images/patio_door_03.jpeg', title: 'Office Building',      desc: 'Complete glazing solution' },
+                { src: '/stock_images/patio_door_04.jpeg', title: 'Window Replacement',   desc: 'Modern frames and energy efficient glass' },
               ].map(({ src, title, desc }) => (
                 <Card key={title} className="overflow-hidden hover-elevate group">
                   <div className="overflow-hidden">

@@ -113,7 +113,7 @@ export default function Services() {
         <AnimateOnScroll stagger className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
           {[
             {
-              src: '/stock_images/project_image_01.jpeg',
+              src: '/stock_images/window_01.jpeg',
               title: 'Commercial Projects',
               subtitle: 'Large-scale glazing solutions',
               desc: 'Professional commercial glazing services for offices, retail spaces, and industrial buildings.',
@@ -121,7 +121,7 @@ export default function Services() {
               label: 'View Commercial Work',
             },
             {
-              src: '/stock_images/project_image_08.jpeg',
+              src: '/stock_images/window_06.jpeg',
               title: 'Residential Projects',
               subtitle: 'Home window installations',
               desc: "Expert residential glazing services to enhance your home's comfort and energy efficiency.",
